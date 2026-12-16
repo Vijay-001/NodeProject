@@ -1,4 +1,5 @@
-name: Node.js Docker CI
+
+name: Node.js Docker CI-CD
 
 on:
   push:
@@ -25,3 +26,27 @@ jobs:
           context: .
           push: true
           tags: vijayk1050/nodeproject:latest
+
+  deploy-to-ec2:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy application to EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          script: |
+            sudo docker pull vijayk1050/nodeproject:latest
+            sudo docker rm -f node-app || true
+            sudo docker run -d \
+              --name node-app \
+              --restart unless-stopped \
+              -p 3000:3000 \
+              vijayk1050/nodeproject:latest
+            sleep 5
+            curl -f http://localhost:3000/health
+
