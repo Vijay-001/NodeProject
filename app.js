@@ -2,7 +2,7 @@ import express from 'express';
 const app = express();
 
 app.get('/', (req, res)=>{
-  res.send('Hello World! Node.js deployed successfully')
+  res.send('Congratulations! You have successfully completed the Node.js application deployment + Docker + GitHub Actions CI/CD roadmap.')
 })
 
 app.get('/health', (req,res)=>{
