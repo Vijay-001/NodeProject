@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Deploy application to EC2
+      - name: Deploy using Docker Compose
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -40,13 +40,15 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
           script: |
-            sudo docker pull vijayk1050/nodeproject:latest
-            sudo docker rm -f node-app || true
-            sudo docker run -d \
-              --name node-app \
-              --restart unless-stopped \
-              -p 3000:3000 \
-              vijayk1050/nodeproject:latest
+            cd ~/NodeProject
+
+            sudo docker compose pull
+
+            sudo docker compose up -d --force-recreate
+
             sleep 5
+
+            sudo docker compose ps
+
             curl -f http://localhost:3000/health
 
