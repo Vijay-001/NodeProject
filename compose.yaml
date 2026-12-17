@@ -1,8 +1,10 @@
 
+
 services:
   node-app:
-    build: .
+    image: vijayk1050/nodeproject:latest
     container_name: node-app
     restart: unless-stopped
     ports:
       - "3000:3000"
+
